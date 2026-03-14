@@ -1,0 +1,61 @@
+name: bighub-demo
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    restart: unless-stopped
+    networks:
+      - appnet
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    env_file:
+      - .env
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    networks:
+      - appnet
+
+  ollama:
+    image: ollama/ollama:0.5.7
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - appnet
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - frontend
+      - api
+    ports:
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../CHAT.YOUR_DOMAIN.TLD.fullchain.cer:/etc/nginx/certs/CHAT.YOUR_DOMAIN.TLD.fullchain.cer:ro
+      - ../CHAT.YOUR_DOMAIN.TLD.key:/etc/nginx/certs/CHAT.YOUR_DOMAIN.TLD.key:ro
+    restart: unless-stopped
+    networks:
+      - appnet
+
+volumes:
+  ollama_data:
+
+networks:
+  appnet:
+    driver: bridge
