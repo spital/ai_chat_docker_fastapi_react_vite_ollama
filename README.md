@@ -1,5 +1,12 @@
 # bighub_demo
 
+<img width="934" height="936" alt="image" src="https://github.com/user-attachments/assets/78c91699-aba3-44b6-9c6f-5ae3f9ca7cdb" />
+
+<img width="901" height="892" alt="image" src="https://github.com/user-attachments/assets/179a1daa-6737-4bf6-b780-153275742d56" />
+
+<img width="900" height="914" alt="image" src="https://github.com/user-attachments/assets/5726f14a-4e7d-4fcf-a337-35345e168cf9" />
+
+
 Production-shaped GenAI demo service for interview prep:
 - Vite + React frontend with animated visual effects
 - FastAPI API with `/health`, `/chat`, `/ask-docs`, and `/net-search`
